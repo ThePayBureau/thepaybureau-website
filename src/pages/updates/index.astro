@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, newestFirst } from '../../data/updates';
+
+const updates = (await getCollection('updates')).sort(newestFirst);
+---
+
+<BaseLayout
+  title="What’s new — BureauFlow"
+  description="Every improvement we ship to BureauFlow, in plain English: what changed, who it helps and how to use it."
+  path="/updates/"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">WHAT’S NEW</span>
+      <h1>What we’ve shipped</h1>
+      <p>The latest improvements to BureauFlow, who they help and how to use them.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="updates">
+        {updates.map((u) => (
+          <li>
+            <time datetime={u.data.shipped.toISOString().slice(0, 10)}>{formatDate(u.data.shipped)}</time>
+            <div>
+              <h2><a href={`/updates/${u.slug}/`}>{u.data.title}</a></h2>
+              <p>{u.data.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Tell us what to build next</h2>
+      <p>Sign in and add your idea under Feature requests, or vote for someone else’s.</p>
+      <a class="btn btn-primary btn-lg" href="https://app.bureauflow.co.uk/signup">Get started free</a>
+    </div>
+  </section>
+</BaseLayout>

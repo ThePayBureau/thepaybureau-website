@@ -282,3 +282,13 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:800;letter-spacing:-.03e
 @media(max-width:860px){.grid-cards.two{grid-template-columns:1fr}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+/* What's new */
+.updates{list-style:none;max-width:860px;margin:0 auto}
+.updates li{display:grid;grid-template-columns:170px 1fr;gap:8px 24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.updates time{font-family:var(--font-ui);font-size:.88rem;color:var(--ink-3);padding-top:4px}
+.updates h2{font-size:1.25rem;margin-bottom:6px}
+.updates h2 a:hover{color:var(--brand);text-decoration:underline}
+.updates p{color:var(--ink-2)}
+.update-title{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+@media (max-width:640px){.updates li{grid-template-columns:1fr}}
