@@ -1,0 +1,57 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../data/updates';
+
+export async function getStaticPaths() {
+  const updates = await getCollection('updates');
+  return updates.map((update) => ({ params: { slug: update.slug }, props: { update } }));
+}
+
+interface Props {
+  update: CollectionEntry<'updates'>;
+}
+
+const { update } = Astro.props;
+const { title, summary, shipped, audience, plan } = update.data;
+const { Content } = await update.render();
+const path = `/updates/${update.slug}/`;
+
+const postLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: summary,
+  datePublished: shipped.toISOString().slice(0, 10),
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'BureauFlow' },
+};
+---
+
+<BaseLayout title={`${title} — BureauFlow`} description={summary} path={path} jsonLd={postLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/updates/">What’s new</a> / {title}
+    </nav>
+  </div>
+
+  <article class="wrap">
+    <div class="prose">
+      <h1 class="update-title">{title}</h1>
+      <p class="updated">
+        Shipped <time datetime={shipped.toISOString().slice(0, 10)}>{formatDate(shipped)}</time>
+        {' · '}For {audience.charAt(0).toLowerCase() + audience.slice(1)}
+        {plan && ` · ${plan}`}
+      </p>
+      <Content />
+    </div>
+  </article>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>See it with your own payrolls</h2>
+      <p>Free forever for individuals. No credit card required.</p>
+      <a class="btn btn-primary btn-lg" href="https://app.bureauflow.co.uk/signup">Get started free</a>
+    </div>
+  </section>
+</BaseLayout>
