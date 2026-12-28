@@ -37,4 +37,14 @@ Add one Markdown file to `src/content/updates/` for each release a customer woul
 - Before publishing, check the app itself for who can use the feature, how they reach it, which plans include it and the date it went live.
 - Only describe what is live in production for customers. `shipped` is the production date. Leave out internal technical work, platform-admin features and anything about security vulnerabilities.
 - Don't include confidential customer information. Don't name a customer or quote them word for word without their permission.
+- Add a screenshot or short demo where it helps. Use made-up companies and people, never real customer data.
 - Set `plan: Paid plans` when the feature needs one. The website doesn't publish plan names or prices. The build fails if the title is over 70 characters or the summary is over 160.
+
+## Roadmap
+
+The list is at the top of `src/pages/roadmap.astro`. Update it by hand when a major feature changes status.
+
+- Only major features BureauFlow is committed to delivering, grouped by quarter: Planned, In development or Released. Aim for no more than six.
+- Use In development only once work has started, and Released only once it is live for customers, under the quarter it went live.
+- Leave out unapproved ideas, internal target dates, internal security work and confidential information.
+- Nothing is published without the owner's approval.

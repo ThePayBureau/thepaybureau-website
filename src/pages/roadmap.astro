@@ -1,5 +1,50 @@
 ---
 // Product roadmap | BureauFlow
+// Major features BureauFlow is committed to delivering, by quarter. The rules
+// for this list are in the README ("Roadmap").
+const statuses = { planned: 'Planned', development: 'In development', released: 'Released' } as const;
+
+interface Feature {
+  name: string;
+  text: string;
+  status: keyof typeof statuses;
+  /** Set once there is a What's new post for it. */
+  post?: string;
+}
+
+const quarters: { name: string; features: Feature[] }[] = [
+  {
+    name: 'January to March 2027',
+    features: [
+      {
+        name: 'A new look for BureauFlow',
+        text: 'A clearer, calmer design across the app, on a computer or a phone.',
+        status: 'planned',
+      },
+      {
+        name: 'Clearer pension records',
+        text: 'Keep a record when a pension upload isn’t needed, and see which dates each declaration is worked out from.',
+        status: 'development',
+      },
+    ],
+  },
+  {
+    name: 'October to December 2026',
+    features: [
+      {
+        name: 'Manager review',
+        text: 'Have a colleague check a payroll before it goes to the client, and see which reviews are waiting.',
+        status: 'released',
+      },
+      {
+        name: 'Hand over a colleague’s work',
+        text: 'Move someone’s clients and payrolls to another person in one go.',
+        status: 'released',
+        post: '/updates/reassign-work',
+      },
+    ],
+  },
+];
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -13,13 +58,13 @@
 <meta property="og:site_name" content="BureauFlow">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Product roadmap | BureauFlow">
-<meta property="og:description" content="See what payroll teams can use today, what we’re developing and how you can suggest improvements to BureauFlow.">
+<meta property="og:description" content="See the main features we’re working on, what we’ve released each quarter and how to suggest an improvement to BureauFlow.">
 <meta property="og:url" content="https://www.bureauflow.co.uk/roadmap">
 <meta property="og:image" content="https://www.bureauflow.co.uk/assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="See what payroll teams can use today, what we’re developing and how you can suggest improvements to BureauFlow.">
+<meta name="description" content="See the main features we’re working on, what we’ve released each quarter and how to suggest an improvement to BureauFlow.">
 <link rel="icon" href="/assets/img/mark.png">
 <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
@@ -33,8 +78,21 @@
   <div class="acts"><a class="login" href="https://app.bureauflow.co.uk/login">Log in</a><a class="btn" href="/contact?type=early-access">Request early access</a></div>
 </div></header>
 <main id="main">
-<section class="intro pic"><div class="wrap"><h1>What’s next for BureauFlow?</h1><p class=lead>Our starting point is the working day in a payroll bureau. Can someone pick up a colleague’s payroll, see the next deadline and tell a client where things stand? Here’s how we’re making that easier.</p></div></section><section class="wash"><div class="wrap"><div class="two txt"><h2>In BureauFlow today</h2><div><dl class="list"><div><dt>Clients and payrolls</dt><dd>Keep client contacts, payroll frequencies, pay dates and responsibilities together.</dd></div><div><dt>Pay run checklists</dt><dd>Follow a consistent process for each run and record which steps are complete.</dd></div><div><dt>Team reviews</dt><dd>Pass work to a colleague for checking and see which reviews are waiting for you.</dd></div><div><dt>Pension work</dt><dd>Track contribution uploads and declaration dates alongside your payroll work.</dd></div></dl></div></div><div class="two txt"><h2>In development</h2><div><dl class="list"><div><dt>A clearer pension upload history</dt><dd>Keep a record when an upload is no longer required. See why it was closed and reopen it if circumstances change.</dd></div><div><dt>Declaration dates</dt><dd>Distinguish an initial declaration from a re-declaration and make it easier to check the dates used for the next cycle.</dd></div></dl></div></div><div class="two txt"><h2>Next in the design</h2><div><dl class="list"><div><dt>Payrolls at a glance</dt><dd>Scan pay dates, owners and status labels together, with a clearer view of work awaiting review.</dd></div><div><dt>Personal and management dashboards</dt><dd>Give each colleague a view of their work and help managers spot work that needs assigning.</dd></div><div><dt>A shared task list</dt><dd>Open the work behind a dashboard figure, with each person seeing the items they have permission to handle.</dd></div></dl></div></div><div class="two txt"><h2>What would save you time?</h2><div><p>Tell us about one task that takes longer than it should. What do you do today, and where does the process slow down?</p>
-<div class="row"><a class="btn big" href="/contact">Share an idea</a></div><p>Our priorities can change as we test new ideas. Features in development or design have no guaranteed release date or plan allocation.</p></div></div></div></section>
+<section class="intro pic"><div class="wrap"><h1>What’s next for BureauFlow?</h1><p class="lead">The main features we’re working on, and what we’ve released.</p></div></section>
+<section class="wash"><div class="wrap">
+  {quarters.map((q) => (
+    <div class="two txt"><h2>{q.name}</h2><dl class="list rm">
+      {q.features.map((f) => (
+        <div>
+          <dt>{f.name}<span class={`st ${f.status}`}>{statuses[f.status]}</span></dt>
+          <dd>{f.text}{f.post && <> <a href={f.post}>See how it works</a></>}</dd>
+        </div>
+      ))}
+    </dl></div>
+  ))}
+  <div class="two txt"><h2>What would save you time?</h2><div><p>Tell us about one task that takes longer than it should. What do you do today, and where does the process slow down?</p>
+<div class="row"><a class="btn big" href="/contact">Share an idea</a></div><p>Smaller improvements are on the <a href="/updates">What’s new</a> page. Quarters show when we plan to work on a feature. They aren’t guaranteed release dates, and plans can change.</p></div></div>
+</div></section>
 <section class="end"><div class="wrap"><h2>Bring your whole bureau into one place.</h2><div class="row"><a class="btn big white" href="/contact?type=early-access">Request early access</a></div><p class="small">Joining is by invitation for now.</p></div></section>
 </main>
 <footer><div class="wrap">
