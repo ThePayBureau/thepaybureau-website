@@ -43,7 +43,7 @@ const updates = (await getCollection('updates')).sort(newestFirst);
     <li>
       <time datetime={u.data.shipped.toISOString().slice(0, 10)}>{formatDate(u.data.shipped)}</time>
       <div>
-        <h2><a href={`/updates/${u.slug}`}>{u.data.title}</a></h2>
+        <h2><a href={`/updates/${u.id}`}>{u.data.title}</a></h2>
         <p>{u.data.summary}</p>
       </div>
     </li>

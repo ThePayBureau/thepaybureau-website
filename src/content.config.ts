@@ -1,10 +1,12 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // One Markdown file per customer-visible release. The rules for writing one are
 // in the README ("What's new posts"). The limits keep the title and summary
 // usable as an email subject line and a search description.
 const updates = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/updates' }),
   schema: z.object({
     title: z.string().min(10).max(70),
     summary: z.string().min(40).max(160),

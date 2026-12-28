@@ -1,11 +1,11 @@
 ---
 // One What’s new post, rendered from src/content/updates/
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { formatDate } from '../../data/updates';
 
 export async function getStaticPaths() {
   const updates = await getCollection('updates');
-  return updates.map((update) => ({ params: { slug: update.slug }, props: { update } }));
+  return updates.map((update) => ({ params: { slug: update.id }, props: { update } }));
 }
 
 interface Props {
@@ -14,9 +14,9 @@ interface Props {
 
 const { update } = Astro.props;
 const { title, summary, shipped, audience, plan } = update.data;
-const { Content } = await update.render();
+const { Content } = await render(update);
 const pageTitle = `${title} | BureauFlow`;
-const url = new URL(`/updates/${update.slug}`, Astro.site).href;
+const url = new URL(`/updates/${update.id}`, Astro.site).href;
 const shippedIso = shipped.toISOString().slice(0, 10);
 
 const postLd = {
