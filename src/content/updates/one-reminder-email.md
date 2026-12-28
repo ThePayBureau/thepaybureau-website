@@ -8,6 +8,6 @@ plan: Paid plans
 
 BureauFlow emails your team on pay day if a payroll hasn't been completed. On a busy day that used to mean a separate email for every unfinished payroll.
 
-Now each person gets one email a day. It lists every unfinished payroll they would have been emailed about, with the company, the payroll and its current status.
+Now each person gets one email listing them all, with the company, the payroll and its current status. People who only see their own work are only told about their own payrolls.
 
-You don't need to change anything. If only one payroll is unfinished, the email looks the same as before.
+If reminder emails are switched on, you don't need to change anything. Admins can turn them on or off in Settings, under Features.

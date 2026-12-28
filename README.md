@@ -33,7 +33,8 @@ Built with [Astro](https://astro.build) as a static site, deployed on Vercel.
 
 Add one Markdown file to `src/content/updates/` for each release a customer would notice. Merging it publishes it.
 
-- Write about the problem first, then what changed, then how to use it. Use the names shown in the app.
-- Only describe what is live in production for customers. `shipped` is the production date. Internal work, platform-admin features and security fixes a customer can't see don't get a post.
-- Don't name a customer or quote them word for word without their permission.
+- Only significant improvements a customer would notice. Keep it short and lead with the benefit: the problem first, then what changed, then how to use it. Use the names shown in the app.
+- Before publishing, check the app itself for who can use the feature, how they reach it, which plans include it and the date it went live.
+- Only describe what is live in production for customers. `shipped` is the production date. Leave out internal technical work, platform-admin features and anything about security vulnerabilities.
+- Don't include confidential customer information. Don't name a customer or quote them word for word without their permission.
 - Set `plan: Paid plans` when the feature needs one. The website doesn't publish plan names or prices. The build fails if the title is over 70 characters or the summary is over 160.
