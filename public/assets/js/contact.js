@@ -11,7 +11,7 @@
     message: 'Tell us what you’d like help with.'
   };
   /* Only a page label is sent, never the referring address itself. */
-  var PAGE = { '': 'Homepage', pricing: 'Pricing', about: 'About us', roadmap: 'Roadmap', security: 'Security', 'service-overview': 'Service overview', privacy: 'Privacy', terms: 'Terms', dpa: 'DPA', 'anti-bribery': 'Anti-bribery', cookies: 'Cookies' };
+  var PAGE = { '': 'Homepage', pricing: 'Pricing', about: 'About us', roadmap: 'Roadmap', updates: 'What’s new', security: 'Security', 'service-overview': 'Service overview', privacy: 'Privacy', terms: 'Terms', dpa: 'DPA', 'anti-bribery': 'Anti-bribery', cookies: 'Cookies' };
   var source = 'Website';
   try {
     var from = new URL(document.referrer);
