@@ -1,0 +1,81 @@
+# One approval publishes a pack to the website and emails it.
+# Setup and controls: marketing/README.md
+name: Publish pack
+run-name: "Publish pull request ${{ inputs.pr }} at ${{ inputs.sha }} (${{ inputs.kind }}, email to at most ${{ inputs.max_recipients }})"
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+      sha:
+        description: Full commit reference to approve
+        required: true
+      kind:
+        description: What this is
+        type: choice
+        options: [weekly pack, other website change]
+        default: weekly pack
+      max_recipients:
+        description: Most people the email may go to (0 for no email)
+        default: '0'
+
+permissions: {}
+
+env:
+  PR: ${{ inputs.pr }}
+  SHA: ${{ inputs.sha }}
+  KIND: ${{ inputs.kind }}
+  MAX_RECIPIENTS: ${{ inputs.max_recipients }}
+
+jobs:
+  check:
+    name: Show what is being approved
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: read
+    steps:
+      # The scripts always come from main, never from the pack being approved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node marketing/bin/check.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  publish:
+    name: Publish and email
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: publish # waits here for the operator's approval
+    concurrency:
+      group: marketing-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      deployments: read
+      pull-requests: write # the result comment
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node marketing/bin/publish.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MARKETING_MODE: ${{ vars.MARKETING_MODE }}
+          PUBLISH_DEPLOY_KEY: ${{ secrets.PUBLISH_DEPLOY_KEY }}
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          PRACTICE_ADDRESS: ${{ secrets.PRACTICE_ADDRESS }}
