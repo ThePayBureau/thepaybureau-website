@@ -1,83 +1,56 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-const cards = [
-  { t: 'Data Encryption', p: 'All data is encrypted in transit using TLS 1.2+ and at rest using AES-256. Every connection is served over HTTPS, enforced by strict transport security. Your clients’ payslips and personal data are protected end to end.', i: '<rect x="4" y="9" width="14" height="10" rx="2"/><path d="M7 9V6.5a4 4 0 0 1 8 0V9"/>' },
-  { t: 'Tenant Isolation', p: 'Every bureau’s data is logically isolated. Access controls scope every request to your organisation, and database-level row-level security policies provide a second layer of defence — so your data stays yours.', i: '<path d="M4 5h6v14H4zM14 5h6v14h-6z"/>' },
-  { t: 'Access Control', p: 'Strong password requirements, email verification, and company-email enforcement at registration. Sessions are secured with automatically rotating tokens, and you decide who sees what through role-based permissions — with the ability to deactivate a user and revoke their access instantly.', i: '<circle cx="11" cy="8" r="3.2"/><path d="M5 19a6 6 0 0 1 12 0"/>' },
-  { t: 'Audit Trail', p: 'Every change to client records, payroll configurations and settings is logged — who changed what, and when. If HMRC ever asks, you’ll have the answer in seconds.', i: '<path d="M5 3h8l4 4v14H5z"/><path d="M13 3v4h4M8 12h6M8 15h6"/>' },
-  { t: 'Infrastructure & Backups', p: 'Hosted on enterprise-grade cloud infrastructure with encrypted, redundant daily backups and a recovery procedure we’ve tested with a live restore drill. Your data can be recovered quickly if the unexpected happens.', i: '<rect x="3" y="4" width="16" height="6" rx="1.5"/><rect x="3" y="13" width="16" height="6" rx="1.5"/><path d="M7 7h.01M7 16h.01"/>' },
-  { t: 'API & Request Protection', p: 'Requests to your data are authenticated and rate-limited. Cross-site request forgery protection guards every data-changing request. Webhook signatures are verified cryptographically. Disposable and personal email addresses are blocked at registration.', i: '<path d="M11 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 11l2 2 4-4"/>' },
-];
-const practices = [
-  'Automated dependency vulnerability scanning on every dependency change, plus a scheduled weekly security audit',
-  'Content Security Policy, HSTS and clickjacking protection headers on every response',
-  'Source code never exposed to end users — source maps removed in production',
-  'Secrets managed via encrypted environment variables — never hardcoded',
-  'Structured application logging with automated alerting on background-job failures',
-  'Rate limiting on authentication and sensitive data endpoints',
-  'Regular code reviews with security as a first-class concern',
-  'Backup and restore procedures documented and tested with a live recovery drill',
-];
+// Security | BureauFlow
 ---
-
-<BaseLayout title="Security — BureauFlow" description="Payroll data is sensitive. BureauFlow protects your clients’ data at every layer — AES-256 encryption, TLS 1.2+, tenant data isolation, full audit trail, daily encrypted backups, UK GDPR & DPA 2018 compliant." path="/security">
-  <section class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">SECURITY</span>
-      <h1>Your clients’ data, protected at every layer</h1>
-      <p>Payroll data is sensitive. We treat it that way — with encryption, strict access controls, and tenant data isolation built into every part of the platform.</p>
-      <div class="badges">
-        <span class="b">UK GDPR Compliant</span>
-        <span class="b">Encrypted at Rest &amp; In Transit</span>
-        <span class="b">Data Protection Act 2018</span>
-        <span class="b">Daily Encrypted Backups</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-lg">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">HOW WE PROTECT YOU</span>
-        <h2>Security built in, not bolted on</h2>
-        <p>Every feature is designed with data protection at its core — from the database layer up to the user interface.</p>
-      </div>
-      <div class="grid-cards">
-        {cards.map((c) => (
-          <div class="scard">
-            <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={c.i} /></div>
-            <h3>{c.t}</h3>
-            <p>{c.p}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section-lg" style="background:var(--wash)">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">OUR PRACTICES</span>
-        <h2>How we stay ahead of threats</h2>
-      </div>
-      <ul class="list-check">
-        {practices.map((p) => (
-          <li><svg class="ck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7.5 8L3 9"/></svg> {p}</li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section-lg">
-    <div class="wrap">
-      <div class="sec-head"><h2>A personal guarantee</h2></div>
-      <div class="guarantee">
-        <p>I built BureauFlow because I run a payroll bureau myself. My own clients’ data runs on this platform every day. I wouldn’t trust it with their information if I wasn’t confident in every layer of protection we’ve built.</p>
-        <p>If you ever have a concern about the security of your data, I want to hear about it personally.</p>
-        <p class="sig">— Minhaz Moosa, Founder, BureauFlow</p>
-      </div>
-      <p class="contact-alt">Have a security question? We respond within 24 hours — <a href="mailto:support@bureauflow.co.uk">support@bureauflow.co.uk</a></p>
-    </div>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Security | BureauFlow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.bureauflow.co.uk/security">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BureauFlow">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Security | BureauFlow">
+<meta property="og:description" content="Learn how BureauFlow separates bureau records, controls access and records changes. Find out how to raise a security concern.">
+<meta property="og:url" content="https://www.bureauflow.co.uk/security">
+<meta property="og:image" content="https://www.bureauflow.co.uk/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Learn how BureauFlow separates bureau records, controls access and records changes. Find out how to raise a security concern.">
+<link rel="icon" href="/assets/img/mark.png">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="in">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo.webp" width="800" height="174" alt="BureauFlow home"></a>
+  <nav aria-label="Main"><a href="/#platform">Platform</a><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/security" aria-current=page>Security</a><a href="/about">About us</a></nav>
+  <div class="acts"><a class="login" href="https://app.bureauflow.co.uk/login">Log in</a><a class="btn" href="/contact?type=early-access">Request early access</a></div>
+</div></header>
+<main id="main">
+<section class="intro pic"><div class="wrap"><h1>Keeping payroll work secure</h1><p class=lead>When you give a colleague access to a payroll, they need enough information to do their job. You also need to know that your clients’ records stay within your bureau. Here’s how BureauFlow approaches both.</p></div></section><section class="wash"><div class="wrap"><div class="two txt"><h2>Access within your bureau</h2><div><p>Each colleague signs in with their own account. Bureau administrators manage roles and assignments. Where access is restricted to assigned work, a specialist’s view reflects those assignments.</p>
+<p>BureauFlow checks permissions when a user requests records. Database rules provide a second check on access to bureau data.</p></div></div><div class="two txt"><h2>Additional checks for platform administrators</h2><div><p>Platform administrators use multi-factor authentication to access BureauFlow’s platform administration tools. Certain sensitive actions require a fresh code. These checks apply to platform administrators and are separate from ordinary bureau sign-in.</p></div></div><div class="two txt"><h2>Keeping a record of changes</h2><div><p>The audit log records selected changes to client records, payroll settings and other key activities. Authorised users can look back at who made a recorded change and when.</p></div></div><div class="two txt"><h2>How we look after the service</h2><div><p>BureauFlow uses HTTPS to protect information in transit. We test access restrictions between bureaux, review security-sensitive changes and monitor the service for errors.</p></div></div><div class="two txt"><h2>What your team can do</h2><div><ul>
+<li>Use a unique password for each account and never share sign-in details.</li>
+<li>Review roles and assignments when somebody’s responsibilities change.</li>
+<li>Remove access promptly when somebody leaves. Protect exported files separately.</li>
+</ul></div></div><div class="two txt"><h2>Report a security concern</h2><div><p>Email <a href="mailto:support@bureauflow.co.uk">support@bureauflow.co.uk</a> with the subject “Security concern”. Tell us what happened and when. Leave out client records, passwords, links containing codes and screenshots of sensitive data. We’ll agree a safe way to follow up.</p>
+<p>For more detail, read our <a href="/privacy">Privacy Policy</a> and <a href="/dpa">Data Processing Agreement</a>.</p></div></div></div></section>
+<section class="end"><div class="wrap"><h2>Bring your whole bureau into one place.</h2><div class="row"><a class="btn big white" href="/contact?type=early-access">Request early access</a></div><p class="small">Joining is by invitation for now.</p></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fc">
+    <div><h2>Product</h2><a href="/#demo">See how it works</a><a href="/contact?type=demo">Request a demo</a><a href="/pricing">Pricing</a><a href="/roadmap">Roadmap</a><a href="/updates">What’s new</a></div>
+    <div><h2>Help</h2><a href="/contact">Contact us</a><a href="/service-overview">Service overview</a><a href="mailto:support@bureauflow.co.uk">Support</a></div>
+    <div><h2>Company</h2><a href="/about">About us</a><a href="/security">Security</a><a href="https://app.bureauflow.co.uk/login">Log in</a></div>
+    <div><h2>Legal</h2><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/dpa">Data Processing Agreement</a><a href="/anti-bribery">Anti-Bribery Policy</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <p>BureauFlow. Practice management software for payroll bureaux.</p>
+  <p>© BureauFlow Limited. Registered in England and Wales under company number 17378706. Registered office at 66 Paul Street, London EC2A 4NA, United Kingdom.</p>
+</div></footer>
+</body>
+</html>

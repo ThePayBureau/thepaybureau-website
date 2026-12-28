@@ -3,7 +3,7 @@ title: One pay-day reminder email, not one for every payroll
 summary: If several payrolls are unfinished on pay day, each person now gets a single email listing all of them, with the status of each.
 shipped: 2026-12-01
 audience: Payroll teams
-plan: Unlimited and above
+plan: Paid plans
 ---
 
 BureauFlow emails your team on pay day if a payroll hasn't been completed. On a busy day that used to mean a separate email for every unfinished payroll.

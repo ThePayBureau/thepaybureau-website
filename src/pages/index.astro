@@ -1,175 +1,146 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-// TODO(pricing-verify): reconcile against the running app + Stripe before production cutover.
-const tiers = [
-  { name: 'Free', mo: '£0', yr: '£0', unit: '/forever', pop: false,
-    desc: 'Everything an individual consultant needs, up to 50 active payrolls.',
-    feats: ['Up to 50 active payrolls', 'Deadline management & alerts', 'CSV import & export', 'Payroll checklists'],
-    cta: 'Start with Free', href: 'https://app.bureauflow.co.uk/signup' },
-  { name: 'Unlimited', mo: '£24', yr: '£19', unit: '/user/mo', pop: true,
-    desc: 'For payroll pros — unlimited payrolls and Penny AI.',
-    feats: ['Everything in Free', 'Unlimited payrolls', 'Penny — AI payroll assistant', 'Automated email reminders'],
-    cta: 'Try Unlimited Free', href: 'https://app.bureauflow.co.uk/signup' },
-  { name: 'Bureau', mo: '£35', yr: '£29', unit: '/user/mo', pop: false,
-    desc: 'For multi-person bureaux with team dashboards and insights.',
-    feats: ['Everything in Unlimited', 'Bureau & team dashboard', 'Financial & client-health insights', 'Priority support'],
-    cta: 'Start with Bureau', href: 'https://app.bureauflow.co.uk/signup' },
-];
-
-const faqs = [
-  { q: 'What is BureauFlow?', a: 'A payroll CRM built for UK bureaus and specialists. It brings every client, HMRC deadline, checklist and pension declaration into one dashboard — so nothing slips through the cracks.' },
-  { q: 'How is this different from payroll software?', a: 'Payroll software runs the calculations; BureauFlow runs the practice around it — tracking what’s due, for whom, and by when across all your clients. It sits alongside whatever payroll engine you already use.' },
-  { q: 'Is it really free?', a: 'Yes — the Free plan is free forever for up to 50 active payrolls, with no credit card required. You only pay when you need unlimited payrolls or team features.' },
-  { q: 'How long does setup take?', a: 'About 60 seconds to create your account, then import clients via CSV or add them individually. Deadlines generate automatically from your pay dates.' },
-  { q: 'Is my data secure?', a: 'Your data is UK-built and hosted, encrypted in transit (TLS 1.2+) and at rest (AES-256), with a full audit trail on every change. See our Security page for details.' },
-];
+// BureauFlow: practice management software for payroll bureaux
 ---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>BureauFlow: practice management software for payroll bureaux</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.bureauflow.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BureauFlow">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="BureauFlow: practice management software for payroll bureaux">
+<meta property="og:description" content="Practice management software for payroll bureaux. Every client, HMRC deadline and checklist in one place, alongside the payroll software you already use.">
+<meta property="og:url" content="https://www.bureauflow.co.uk/">
+<meta property="og:image" content="https://www.bureauflow.co.uk/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Practice management software for payroll bureaux. Every client, HMRC deadline and checklist in one place, alongside the payroll software you already use.">
+<link rel="icon" href="/assets/img/mark.png">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/product.css">
+<script is:inline type="application/ld+json" set:html={`{"@context":"https://schema.org","@type":"Organization","name":"BureauFlow","legalName":"BureauFlow Limited","url":"https://www.bureauflow.co.uk","logo":"https://www.bureauflow.co.uk/assets/img/logo.webp","email":"support@bureauflow.co.uk","areaServed":"GB"}`} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="world" aria-hidden="true"><picture><source media="(max-width:820px),(max-aspect-ratio:9/10)" srcset="/assets/img/town/t-day.webp"><img src="/assets/img/town/w-day.webp" alt="" fetchpriority="high"></picture><canvas></canvas><div class="tags"></div></div>
 
-<BaseLayout>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <span class="pill"><span class="d"></span> The UK’s first payroll CRM, powered by AI</span>
-      <h1>The payroll CRM that runs <span class="clip">your bureau for you</span></h1>
-      <p class="sub">Stop juggling spreadsheets. Track every HMRC deadline, manage every client, and tick off every checklist — all from one dashboard. Set up in 60 seconds.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="https://app.bureauflow.co.uk/signup">Start Free in 60 Seconds</a>
-        <a class="btn btn-line btn-lg" href="#features">See how it works</a>
-      </div>
-      <div class="trust">
-        <span class="badge"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5l-6 6L3 7"/></svg> UK GDPR compliant</span>
-        <span class="badge"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5l-6 6L3 7"/></svg> AES-256 encrypted</span>
-        <span class="badge"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5l-6 6L3 7"/></svg> UK built &amp; hosted</span>
-        <span class="badge"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5l-6 6L3 7"/></svg> Daily encrypted backups</span>
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#main"><img src="/assets/img/logo.webp" width="800" height="174" alt="BureauFlow"></a>
+  <nav aria-label="Main"><a href="#platform">Platform</a><a href="#features">Features</a><a href="/pricing">Pricing</a><a href="/security">Security</a><a href="/about">About us</a></nav>
+  <div class="acts"><a class="login" href="https://app.bureauflow.co.uk/login">Log in</a><a class="btn" href="/contact?type=early-access">Request early access</a></div>
+</div></header>
+
+<main id="main">
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hc">
+      <h1>Practice management software for payroll bureaux</h1>
+      <p>Every client, HMRC deadline and checklist in one place, alongside the payroll software you already use.</p>
+      <div class="row"><a class="btn big" href="/contact?type=early-access">Request early access</a><a class="btn big ghost" href="#demo">See how it works</a></div>
+      <p class="small">Joining is by invitation for now.</p>
+    </div>
+    <div class="appbox" id="demo"></div>
+    <p class="cap">Interactive preview with sample data. Click around it, or switch it to dark mode. <a href="/contact?type=demo">Request a demo</a></p>
+  </div>
+</section>
+
+<section class="plat" id="platform">
+  <div class="pin"><div class="wrap pg">
+    <div class="pt">
+      <h2>It sits on top of the payroll software you already use.</h2>
+      <ol id="layers">
+        <li data-l="3"><h3>Bureau metrics</h3><p>Revenue, on-time rate and open work.</p></li>
+        <li data-l="2"><h3>Deadlines and checklists</h3><p>Worked out from your pay dates.</p></li>
+        <li data-l="1"><h3>Clients and pensions</h3><p>Every PAYE reference and AE status.</p></li>
+        <li data-l="0"><h3>Your payroll software</h3><p>Still runs the calculations. Nothing to replace.</p></li>
+      </ol>
+    </div>
+    <div class="iso" aria-hidden="true"><div class="stack" id="stack"></div></div>
+  </div></div>
+</section>
+
+<section class="feat" id="features">
+  <div class="wrap">
+    <h2>The work around payroll, handled.</h2>
+    <div class="fg">
+      <nav class="fl" id="fl" aria-label="Features"><a href="#f1">HMRC deadlines</a><a href="#f2">Checklists</a><a href="#f3">Pensions</a><a href="#f4">Audit trail</a></nav>
+      <div class="fp">
+        <article id="f1"><h3>Set the pay date. The deadlines set themselves.</h3><p>Every RTI, FPS and EPS deadline comes straight from it. Try another date.</p><div class="field a"><div class="ui" id="u1"></div></div></article>
+        <article id="f2"><h3>The same steps, every cycle, every client.</h3><p>Ready-made checklists for monthly, weekly, year-end and new starters.</p><div class="field b"><div class="ui" id="u2"></div></div></article>
+        <article id="f3"><h3>Pension dates, next to the payroll work.</h3><p>Track contribution uploads and declaration dates for every client in one list.</p><div class="field c"><div class="ui" id="u3"></div></div></article>
+        <article id="f4"><h3>Know who changed what, and when.</h3><p>The audit log records selected changes to clients, payrolls and other key activities.</p><div class="field d"><div class="ui" id="u4"></div></div></article>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- BENTO -->
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="bento">
-        <!-- Payroll dashboard (big) -->
-        <div class="cell c2 r2 tile-accent">
-          <h3>One dashboard. Every client, every deadline.</h3>
-          <p>See exactly what’s due today, tomorrow and next week — across your whole book.</p>
-          <div class="shot"><img src="/payrolls.png" alt="BureauFlow payroll status dashboard showing clients, due dates and colour-coded statuses" width="1200" height="620" loading="lazy" /></div>
-        </div>
-
-        <div class="cell">
-          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v4M13 2.5v4M7 12l1.6 1.6L12 10.4"/></svg></div>
-          <h3>HMRC Deadline Tracking</h3><p>Every RTI, FPS and EPS deadline auto-calculated from your pay dates.</p>
-        </div>
-        <div class="cell">
-          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h9M7 10h9M7 15h9M3 5l1.2 1.2L6 4.4M3 10l1.2 1.2L6 9.4M3 15l1.2 1.2L6 14.4"/></svg></div>
-          <h3>Payroll Checklists</h3><p>Pre-built templates for every cycle — monthly, weekly, year-end, new starters.</p>
-        </div>
-
-        <!-- Penny (wide) -->
-        <div class="cell c2 tile-accent">
-          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v3M5 7h12v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><circle cx="9" cy="11.5" r="1"/><circle cx="14" cy="11.5" r="1"/></svg></div>
-          <h3>Meet Penny — your AI payroll assistant</h3>
-          <p>Ask “which clients are due this week?” and get an instant answer across your whole book.</p>
-          <div class="shot"><img src="/Penny.png" alt="Penny, BureauFlow’s AI assistant, answering payroll questions" width="1200" height="500" loading="lazy" /></div>
-        </div>
-
-        <!-- Bureau metrics (wide) -->
-        <div class="cell c2 tile-accent">
-          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l4-5 3 3 5-7"/><path d="M3 20h16M4 4v14"/></svg></div>
-          <h3>Bureau metrics that grow with you</h3>
-          <p>MRR, revenue per payroll, on-time rate and CPD hours — the numbers that run your business, live.</p>
-          <div class="shot"><img src="/metrics1.png" alt="BureauFlow bureau metrics dashboard: MRR, revenue per client, on-time rate and an MRR trend chart" width="1480" height="720" loading="lazy" /></div>
-        </div>
-
-        <div class="cell">
-          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6 2.5v4c0 3.8-2.6 6.7-6 8.5-3.4-1.8-6-4.7-6-8.5V5z"/><path d="M7.5 10l1.7 1.7L13 8"/></svg></div>
-          <h3>Pension &amp; Auto-Enrolment</h3><p>Track AE status, postponement and re-enrolment — with alerts before every declaration.</p>
-        </div>
-        <div class="cell">
-          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h7l4 4v10H4z"/><path d="M11 3v4h4M7 11h6M7 14h6"/></svg></div>
-          <h3>Audit Trail</h3><p>Every change logged automatically. Export compliance reports in one click.</p>
-        </div>
-        <div class="cell">
-          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.6"/><path d="M3 18a5 5 0 0 1 10 0M15 5a2.6 2.6 0 0 1 0 5M17 18a5 5 0 0 0-3-4.6"/></svg></div>
-          <h3>Client Management</h3><p>Every client, PAYE reference and pension status in one place.</p>
-        </div>
-        <div class="cell stat-tile"><b>0</b><span>Deadlines missed — from the day you start</span></div>
-      </div>
+<section class="met" id="metrics">
+  <div class="wrap">
+    <h2>Run it like the business it is.</h2>
+    <p class="lead">See what every payroll earns, who has room for more work and which runs need attention.</p>
+    <div class="dash2" id="dash2"></div>
+    <p class="small">Preview of the new dashboards with sample data. Select a team member to see their work.</p>
+    <div class="mg">
+      <div class="mc"><div class="mh"><div><span id="ml">Monthly recurring revenue, averaged over 5 months</span><b id="mv">£5,459</b></div></div><div id="chart"></div></div>
+      <dl><div><dt>Revenue per payroll</dt><dd data-n="85.29" data-p="£">£85.29</dd></div><div><dt>Runs completed on time</dt><dd data-n="98.6" data-s="%">98.6%</dd></div><div><dt>Payroll runs completed</dt><dd data-n="293">293</dd></div></dl>
     </div>
-  </section>
+    <p class="small">Sample figures from an example bureau: 289 of 293 runs completed on time.</p>
+  </div>
+</section>
 
-  <!-- HOW IT WORKS -->
-  <section class="section-lg" style="background:var(--wash)">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">UP AND RUNNING IN 3 STEPS</span>
-        <h2>Set up in 60 seconds. Seriously.</h2>
-        <p>No credit card, no complex onboarding, no migration project.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Sign up in 60 seconds</h3><p>Create your account. No credit card, no complex setup — you’re straight in.</p></div>
-        <div class="step"><div class="n">2</div><h3>Add your clients</h3><p>Import via CSV or add them one by one. Deadlines generate automatically.</p></div>
-        <div class="step"><div class="n">3</div><h3>Never miss a deadline</h3><p>Checklists, HMRC deadlines and pension tracking — all handled for you.</p></div>
-      </div>
-    </div>
-  </section>
+<section class="founder"><div class="wrap">
+  <blockquote>We’re building the operating system every UK payroll bureau will rely on, designed by someone who runs one.</blockquote>
+  <p><b>Minhaz Moosa</b>, founder and payroll bureau owner</p>
+</div></section>
 
-  <!-- PRICING TEASER -->
-  <section class="section-lg" id="pricing" data-billing>
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">SIMPLE, TRANSPARENT PRICING</span>
-        <h2>Start free. Upgrade when you need more.</h2>
-        <p>Less than the cost of one missed HMRC penalty. Billed per active team member.</p>
-      </div>
-      <div class="toggle-center">
-        <div class="billing-toggle" role="group" aria-label="Billing period">
-          <button type="button" data-cycle="monthly" class="active" aria-pressed="true">Monthly</button>
-          <button type="button" data-cycle="annual" aria-pressed="false">Annual <span class="save">Save ~20%</span></button>
-        </div>
-        <p class="toggle-note" data-annual-only hidden>Annual plans are billed yearly.</p>
-      </div>
-      <div class="tiers">
-        {tiers.map((t) => (
-          <div class={t.pop ? 'tier pop' : 'tier'}>
-            {t.pop && <span class="flag">Most Popular</span>}
-            <span class="name">{t.name}</span>
-            <div class="price"><span class="amt" data-mo={t.mo} data-yr={t.yr}>{t.mo}</span><small>{t.unit}</small></div>
-            <p class="desc">{t.desc}</p>
-            <ul>{t.feats.map((f) => <li><span class="ck">✓</span> {f}</li>)}</ul>
-            <a class={t.pop ? 'btn btn-primary' : 'btn btn-line'} href={t.href}>{t.cta}</a>
-          </div>
-        ))}
-      </div>
-      <p class="pricing-note">Need forecasting, benchmarking and enterprise support? <a href="/pricing">See Enterprise &amp; full pricing →</a></p>
-    </div>
-  </section>
+<section class="pricing" id="pricing"><div class="wrap">
+  <h2>Pricing for your payroll bureau</h2>
+  <p class="lead">How many payrolls do you manage, and how many colleagues share the work? Tell us a little about your bureau and we’ll explain what’s included and what it would cost.</p>
+  <div class="row"><a class="btn big" href="/contact">Ask about pricing</a><a class="btn big ghost" href="/contact?type=early-access">Request early access</a></div>
+  <ol class="steps">
+    <li><h3>Tell us how you work</h3><p>An approximate payroll count, team size and the main thing you want to improve are enough.</p></li>
+    <li><h3>Get a clear price</h3><p>We’ll confirm the features, limits, any charges, VAT and billing frequency in writing before you decide.</p></li>
+    <li><h3>Get set up</h3><p>If we offer you a place and you choose to join, we’ll arrange a 15–20 minute setup call and check in a week later.</p></li>
+  </ol>
+</div></section>
 
-  <!-- FAQ -->
-  <section class="section-lg" id="faq" style="background:var(--wash)">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
-        <h2>Everything you need to know</h2>
-      </div>
-      <div class="faq">
-        {faqs.map((f, i) => (
-          <details open={i === 0}>
-            <summary>{f.q}<span class="chev">▾</span></summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+<section class="sec" id="security"><div class="wrap s2">
+  <div><h2>Built to hold other people’s payroll.</h2><p><a href="/security">Read the security page</a></p></div>
+  <dl>
+    <div><dt>Own sign-in</dt><dd>Each colleague has their own account. Bureau administrators manage roles and assignments.</dd></div>
+    <div><dt>Separated</dt><dd>BureauFlow checks permissions when a user requests records. Database rules provide a second check.</dd></div>
+    <div><dt>Recorded</dt><dd>The audit log shows who made a recorded change, and when.</dd></div>
+    <div><dt>Protected</dt><dd>HTTPS protects information in transit, and we test access restrictions between bureaux.</dd></div>
+  </dl></div>
+  <div class="wrap faq">
+    <details><summary>Can I use BureauFlow with my current payroll software?</summary><p>Yes. Continue to calculate pay and submit returns in your existing software. Use BureauFlow to organise deadlines, responsibilities and reviews.</p></details>
+    <details><summary>How do I get access?</summary><p>New bureaux join by invitation. <a href="/contact?type=early-access">Request early access</a> and we’ll review your request personally. If we can offer you a place, we’ll arrange a 15–20 minute setup call.</p></details>
+    <details><summary>Does requesting access start a subscription?</summary><p>No. Sending the form records your interest. It doesn’t create an account or commit you to a paid plan.</p></details>
+  </div>
+</section>
 
-  <!-- CTA -->
-  <section class="cta-band">
-    <div class="wrap">
-      <h2>Ready to simplify your payroll bureau?</h2>
-      <p>Free forever for individuals. No credit card required.</p>
-      <a class="btn btn-primary btn-lg" href="https://app.bureauflow.co.uk/signup">Get started free</a>
-    </div>
-  </section>
-</BaseLayout>
+<section class="end" id="end"><div class="wrap">
+  <div><h2>Bring your whole bureau into one place.</h2>
+  <div class="row"><a class="btn big white" href="/contact?type=early-access">Request early access</a></div>
+  <p class="small">Joining is by invitation for now.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fc">
+    <div><h2>Product</h2><a href="#demo">See how it works</a><a href="/contact?type=demo">Request a demo</a><a href="/pricing">Pricing</a><a href="/roadmap">Roadmap</a><a href="/updates">What’s new</a></div>
+    <div><h2>Help</h2><a href="/contact">Contact us</a><a href="/service-overview">Service overview</a><a href="mailto:support@bureauflow.co.uk">Support</a></div>
+    <div><h2>Company</h2><a href="/about">About us</a><a href="/security">Security</a><a href="https://app.bureauflow.co.uk/login">Log in</a></div>
+    <div><h2>Legal</h2><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/dpa">Data Processing Agreement</a><a href="/anti-bribery">Anti-Bribery Policy</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <p>BureauFlow. Practice management software for payroll bureaux.</p>
+  <p>© BureauFlow Limited. Registered in England and Wales under company number 17378706. Registered office at 66 Paul Street, London EC2A 4NA, United Kingdom.</p>
+</div></footer>
+<script is:inline type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

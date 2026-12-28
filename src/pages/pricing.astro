@@ -1,100 +1,52 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-// TODO(pricing-verify): reconcile against the running app + Stripe before production cutover.
-const tiers = [
-  { name: 'Free', mo: '£0', yr: '£0', unit: '/forever', pop: false,
-    desc: 'For individual consultants. Up to 50 active payrolls.',
-    feats: ['Up to 50 active payrolls', 'Deadline management & alerts', 'CSV import & export', 'Pension declarations', 'Payroll checklists', 'Email support'],
-    cta: 'Start with Free', href: 'https://app.bureauflow.co.uk/signup' },
-  { name: 'Unlimited', mo: '£24', yr: '£19', unit: '/user/mo', pop: true,
-    desc: 'For payroll pros — unlimited payrolls and Penny AI.',
-    feats: ['Everything in Free', 'Unlimited payrolls', 'Penny — AI payroll assistant', 'Training Module', 'Automated email reminders', 'Full audit trail'],
-    cta: 'Try Unlimited Free', href: 'https://app.bureauflow.co.uk/signup' },
-  { name: 'Bureau', mo: '£35', yr: '£29', unit: '/user/mo', pop: false,
-    desc: 'For multi-person bureaux with team dashboards and insights.',
-    feats: ['Everything in Unlimited', 'Bureau & team dashboard', 'Financial & client-health insights', 'Organisation chart', 'Priority support'],
-    cta: 'Start with Bureau', href: 'https://app.bureauflow.co.uk/signup' },
-  { name: 'Enterprise', mo: 'Custom', yr: 'Custom', unit: '', pop: false,
-    desc: 'For larger firms — forecasting, benchmarking and full onboarding support.',
-    feats: ['Everything in Bureau', 'Deep analytics & forecasting', 'Churn-risk & revenue forecasting', 'Bureau benchmarking & team reviews', 'Full migration & setup support'],
-    cta: 'Contact us', href: 'mailto:support@bureauflow.co.uk?subject=Enterprise%20plan%20enquiry' },
-];
-
-const rows = [
-  ['Active payrolls', 'Up to 50', 'Unlimited', 'Unlimited'],
-  ['Deadline management & alerts', true, true, true],
-  ['CSV import & export', true, true, true],
-  ['Pension declarations', true, true, true],
-  ['Payroll checklists', true, true, true],
-  ['Audit trail', 'Basic', 'Full', 'Full'],
-  ['Penny — AI payroll assistant', false, true, true],
-  ['Training Module', false, true, true],
-  ['Automated email reminders', false, true, true],
-  ['Bureau & team dashboard', false, false, true],
-  ['Financial & client-health insights', false, false, true],
-  ['Priority support', 'Email', 'Email', 'Priority'],
-];
-const cell = (v) => v === true ? '<span class="yes">✓</span>' : (v === false ? '—' : v);
+// Pricing for payroll bureaux | BureauFlow
 ---
-
-<BaseLayout title="Pricing — BureauFlow" description="Simple, transparent pricing for UK payroll bureaus. Start free forever for individuals; upgrade to Unlimited or Bureau as you grow. Billed per active team member." path="/pricing">
-  <section class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">SIMPLE, TRANSPARENT PRICING</span>
-      <h1>Start free. Upgrade when you need more.</h1>
-      <p>Less than the cost of one missed HMRC penalty. Paid plans are billed per active team member. All prices exclude VAT.</p>
-    </div>
-  </section>
-
-  <section class="section" data-billing>
-    <div class="wrap">
-      <div class="toggle-center">
-        <div class="billing-toggle" role="group" aria-label="Billing period">
-          <button type="button" data-cycle="monthly" class="active" aria-pressed="true">Monthly</button>
-          <button type="button" data-cycle="annual" aria-pressed="false">Annual <span class="save">Save ~20%</span></button>
-        </div>
-        <p class="toggle-note" data-annual-only hidden>Annual plans are billed yearly.</p>
-      </div>
-
-      <div class="tiers" style="grid-template-columns:repeat(4,1fr)">
-        {tiers.map((t) => (
-          <div class={t.pop ? 'tier pop' : 'tier'}>
-            {t.pop && <span class="flag">Most Popular</span>}
-            <span class="name">{t.name}</span>
-            <div class="price"><span class="amt" data-mo={t.mo} data-yr={t.yr}>{t.mo}</span><small>{t.unit}</small></div>
-            <p class="desc">{t.desc}</p>
-            <ul>{t.feats.map((f) => <li><span class="ck">✓</span> {f}</li>)}</ul>
-            <a class={t.pop ? 'btn btn-primary' : 'btn btn-line'} href={t.href}>{t.cta}</a>
-          </div>
-        ))}
-      </div>
-
-      <div class="cmp-wrap">
-        <table class="cmp">
-          <thead><tr><th>Compare plans</th><th>Free</th><th>Unlimited</th><th>Bureau</th></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr>
-                <td>{r[0]}</td>
-                <td set:html={cell(r[1])} />
-                <td set:html={cell(r[2])} />
-                <td set:html={cell(r[3])} />
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="pricing-note">All plans include pension declarations and payroll checklists. Enterprise pricing on application — <a href="mailto:support@bureauflow.co.uk?subject=Enterprise%20plan%20enquiry">get in touch</a>.</p>
-      <p class="pricing-note">Weighing us up against another platform? <a href="/compare/">See how BureauFlow compares →</a></p>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <h2>Ready to simplify your payroll bureau?</h2>
-      <p>Free forever for individuals. No credit card required.</p>
-      <a class="btn btn-primary btn-lg" href="https://app.bureauflow.co.uk/signup">Get started free</a>
-    </div>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Pricing for payroll bureaux | BureauFlow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.bureauflow.co.uk/pricing">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BureauFlow">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Pricing for payroll bureaux | BureauFlow">
+<meta property="og:description" content="Tell us your team size and payroll count. Find out what early access includes, how to request a quote and what happens before you join.">
+<meta property="og:url" content="https://www.bureauflow.co.uk/pricing">
+<meta property="og:image" content="https://www.bureauflow.co.uk/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Tell us your team size and payroll count. Find out what early access includes, how to request a quote and what happens before you join.">
+<link rel="icon" href="/assets/img/mark.png">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="in">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo.webp" width="800" height="174" alt="BureauFlow home"></a>
+  <nav aria-label="Main"><a href="/#platform">Platform</a><a href="/#features">Features</a><a href="/pricing" aria-current=page>Pricing</a><a href="/security">Security</a><a href="/about">About us</a></nav>
+  <div class="acts"><a class="login" href="https://app.bureauflow.co.uk/login">Log in</a><a class="btn" href="/contact?type=early-access">Request early access</a></div>
+</div></header>
+<main id="main">
+<section class="intro pic"><div class="wrap"><h1>Pricing for your payroll bureau</h1><p class=lead>How many payrolls do you manage, and how many colleagues share the work? Tell us a little about your bureau and we’ll explain what’s included and what it would cost.</p>
+<div class="row"><a class="btn big" href="/contact">Ask about pricing</a>
+<a class="btn big ghost" href="/contact?type=early-access">Request early access</a></div></div></section><section class="wash"><div class="wrap"><h2>What happens before you join?</h2><ol class="steps"><li><h3>Tell us how you work</h3><p>An approximate payroll count, team size and the main thing you want to improve are enough. Please leave out client names and payroll figures.</p></li><li><h3>Get a clear price</h3><p>We’ll confirm the features, payroll and user limits, any charges, VAT and billing frequency in writing. You’ll know what happens when early access ends before you decide.</p></li><li><h3>Get set up</h3><p>If we offer you a place and you choose to join, we’ll arrange a 15–20 minute setup call. We’ll check in a week later to see how your team is getting on.</p></li></ol></div></section><section><div class="wrap"><h2>Common questions</h2><div class="faq"><details open><summary>Can I see the software before requesting access?</summary><p>Yes. Try the interactive Payrolls example on the homepage. For a closer look, request a demo and tell us which part of your process you’d like to see.</p></details><details open><summary>Does requesting access start a subscription?</summary><p>No. Sending the form records your interest. It doesn’t create an account or commit you to a paid plan.</p></details><details open><summary>Do you charge per payroll or per person?</summary><p>We’ll explain how your quote is calculated, which limits apply and how adding another colleague or more payrolls would affect the price.</p></details><details open><summary>Can I use BureauFlow with my current payroll software?</summary><p>Yes. Continue to calculate pay and submit returns in your existing software. Use BureauFlow to organise deadlines, responsibilities and reviews.</p></details></div><div class="row" style="margin-top:40px"><a class="btn big" href="/contact?type=demo">Request a demo</a></div></div></section>
+<section class="end"><div class="wrap"><h2>Bring your whole bureau into one place.</h2><div class="row"><a class="btn big white" href="/contact?type=early-access">Request early access</a></div><p class="small">Joining is by invitation for now.</p></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fc">
+    <div><h2>Product</h2><a href="/#demo">See how it works</a><a href="/contact?type=demo">Request a demo</a><a href="/pricing">Pricing</a><a href="/roadmap">Roadmap</a><a href="/updates">What’s new</a></div>
+    <div><h2>Help</h2><a href="/contact">Contact us</a><a href="/service-overview">Service overview</a><a href="mailto:support@bureauflow.co.uk">Support</a></div>
+    <div><h2>Company</h2><a href="/about">About us</a><a href="/security">Security</a><a href="https://app.bureauflow.co.uk/login">Log in</a></div>
+    <div><h2>Legal</h2><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/dpa">Data Processing Agreement</a><a href="/anti-bribery">Anti-Bribery Policy</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <p>BureauFlow. Practice management software for payroll bureaux.</p>
+  <p>© BureauFlow Limited. Registered in England and Wales under company number 17378706. Registered office at 66 Paul Street, London EC2A 4NA, United Kingdom.</p>
+</div></footer>
+</body>
+</html>

@@ -12,7 +12,7 @@ const updates = defineCollection({
     shipped: z.coerce.date(),
     /** Who it helps, e.g. "Bureau managers". */
     audience: z.string(),
-    /** Set only when the feature needs a paid plan, e.g. "Unlimited and above". */
+    /** Set only when the feature needs a paid plan, e.g. "Paid plans". */
     plan: z.string().optional(),
   }),
 });
