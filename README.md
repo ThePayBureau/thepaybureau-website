@@ -15,7 +15,8 @@ Built with [Astro](https://astro.build) as a static site, deployed on Vercel.
 
 ## Structure
 
-- `src/pages/`: 12 standalone pages plus the 404. There is no shared layout, so header, footer and meta tag changes must be made on every page.
+- `src/pages/`: 12 standalone pages plus the 404, and the "What's new" list and post pages in `src/pages/updates/`. There is no shared layout, so header, footer and meta tag changes must be made on every page.
+- `src/content/updates/`: "What's new" posts, one Markdown file per release.
 - `public/assets/`: styles, scripts, fonts and images, served as they are. Keep the `is:inline` attributes on script tags so Astro does not bundle them.
 - `public/bureauflow-*` and `favicon.ico`: brand files kept at their existing addresses.
 - `reference/`: content archive of previous versions of the site (not built or shipped).
@@ -27,3 +28,12 @@ Built with [Astro](https://astro.build) as a static site, deployed on Vercel.
 - **Legal pages** (terms, privacy, dpa, anti-bribery, cookies) show an "Effective from" date under the heading. Update it whenever the wording changes.
 - **Enquiry form.** `/contact` posts to Web3Forms. The access key in `src/pages/contact.astro` is public by design. The destination mailbox is set in the Web3Forms account and should be support@bureauflow.co.uk. Automated tests must intercept `api.web3forms.com`, or they will send real emails.
 - The site address is set in `astro.config.mjs`; keep the `Sitemap:` line in `public/robots.txt` in step with it.
+
+## What's new posts
+
+Add one Markdown file to `src/content/updates/` for each release a customer would notice. Merging it publishes it.
+
+- Write about the problem first, then what changed, then how to use it. Use the names shown in the app.
+- Only describe what is live in production for customers. `shipped` is the production date. Internal work, platform-admin features and security fixes a customer can't see don't get a post.
+- Don't name a customer or quote them word for word without their permission.
+- Set `plan: Paid plans` when the feature needs one. The website doesn't publish plan names or prices. The build fails if the title is over 70 characters or the summary is over 160.
