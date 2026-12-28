@@ -42,10 +42,12 @@ Add one Markdown file to `src/content/updates/` for each release a customer woul
 
 ## Blog posts
 
-Add one Markdown file to `src/content/blog/` for each post. Merging it publishes it at `/blog/<file name>`.
+Add one Markdown file to `src/content/blog/` for each post. It appears at `/blog/<file name>` on its `published` day.
 
 - Write for people who run or work in a UK payroll bureau. The post should be useful to someone who never buys BureauFlow. New features belong in What's new.
 - Pick a question people search for, use it as the title or a heading, and answer it in the first paragraph.
 - Check every payroll, tax or pensions fact against GOV.UK or The Pensions Regulator, link the source and say when it was checked.
-- Set `published` to the day it goes live. The build fails if the title is over 70 characters or the summary is over 160.
+- Set `published` to the day it goes live. A later date keeps the post off the website until then. `BLOG_SHOW_ALL=1 npm run dev` shows waiting posts on your own computer. This repository is public, so anyone can read a waiting post here.
+- Waiting posts are published by `.github/workflows/publish-blog.yml` on Tuesday and Thursday mornings. It needs the repository secret `VERCEL_BLOG_DEPLOY_HOOK`, a Vercel deploy hook for `main`. To stop a post, change its date before its day.
+- The build fails if the title is over 70 characters or the summary is over 160.
 - The rules above on customer information and what is live apply here too.

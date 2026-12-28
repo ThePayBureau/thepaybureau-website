@@ -1,0 +1,43 @@
+name: Publish blog posts
+
+# Asks Vercel to rebuild the website when a post's `published` day arrives. It
+# changes no code and can't write to this repository. The second time each day
+# catches a skipped or failed run; it does nothing if the post is already live.
+on:
+  schedule:
+    - cron: '17 7 * * 2,4'
+    - cron: '17 10 * * 2,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-blog
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Publish what is due
+        env:
+          HOOK: ${{ secrets.VERCEL_BLOG_DEPLOY_HOOK }}
+        run: |
+          set -euo pipefail
+          due=$(node scripts/due-posts.mjs)
+          if [ -z "$due" ]; then echo "Nothing is due."; exit 0; fi
+          echo "Due: $due"
+          if [ -z "$HOOK" ]; then echo "::error::VERCEL_BLOG_DEPLOY_HOOK is not set"; exit 1; fi
+          curl -fsS -o /dev/null -X POST "$HOOK"
+          for _ in $(seq 20); do
+            sleep 30
+            left=$(node scripts/due-posts.mjs)
+            if [ -z "$left" ]; then echo "Published."; exit 0; fi
+          done
+          echo "::error::Not live after 10 minutes: $left"
+          exit 1

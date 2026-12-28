@@ -1,12 +1,11 @@
 ---
 // One blog post, rendered from src/content/blog/
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import { formatDate } from '../../data/updates';
-import { byNewest } from '../../data/blog';
+import { livePosts } from '../../data/blog';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  posts.sort(byNewest);
+  const posts = await livePosts();
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post, more: posts.filter((other) => other.id !== post.id).slice(0, 3) },

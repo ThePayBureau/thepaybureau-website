@@ -1,10 +1,9 @@
 ---
 // Blog | BureauFlow
-import { getCollection } from 'astro:content';
 import { formatDate } from '../../data/updates';
-import { byNewest } from '../../data/blog';
+import { livePosts } from '../../data/blog';
 
-const posts = (await getCollection('blog')).sort(byNewest);
+const posts = await livePosts();
 ---
 <!doctype html>
 <html lang="en-GB">
