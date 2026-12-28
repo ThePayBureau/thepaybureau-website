@@ -23,6 +23,7 @@ Built with [Astro](https://astro.build) as a static site, deployed on Vercel.
 ## Notes
 
 - **No analytics.** The Cookies page says the website uses no visitor analytics. Do not add Vercel Web Analytics, Speed Insights or any tracker without changing that page and the Privacy Policy first.
+- **Security headers** are set in `vercel.json`. The Content Security Policy only allows this site's own script files and requests to `api.web3forms.com`. Inline scripts, or any new outside script, font, image or embed, will be blocked until the policy allows them. `npm run preview` does not send these headers, so check changes on a Vercel preview.
 - **Legal pages** (terms, privacy, dpa, anti-bribery, cookies) show an "Effective from" date under the heading. Update it whenever the wording changes.
 - **Enquiry form.** `/contact` posts to Web3Forms. The access key in `src/pages/contact.astro` is public by design. The destination mailbox is set in the Web3Forms account and should be support@bureauflow.co.uk. Automated tests must intercept `api.web3forms.com`, or they will send real emails.
 - The site address is set in `astro.config.mjs`; keep the `Sitemap:` line in `public/robots.txt` in step with it.
