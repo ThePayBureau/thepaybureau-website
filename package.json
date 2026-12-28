@@ -7,19 +7,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro build && node scripts/check-compare.mjs",
-    "check:compare": "node scripts/check-compare.mjs",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.2.1",
-    "@fontsource/dm-serif-display": "^5.1.0",
-    "@fontsource/inter": "^5.1.0",
-    "@fontsource/plus-jakarta-sans": "^5.1.0",
-    "@vercel/analytics": "^2.0.1",
     "astro": "^4.16.18"
-  },
-  "devDependencies": {
-    "axe-core": "^4.12.1"
   }
 }

@@ -1,46 +1,53 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// How BureauFlow works: service overview | BureauFlow
 ---
-<BaseLayout title="Service Overview — BureauFlow" description="A plain-language overview of the BureauFlow service: what it does, how it's accessed and hosted, and how it's supported." path="/service-overview">
-  <section class="wrap prose">
-    <p style="padding-top:32px"><a href="/">← Back to home</a></p>
-    <h1 style="font-size:2rem">Service Overview</h1>
-    <p class="updated">Last updated: 6 August 2026</p>
-
-    <h2>1. What BureauFlow Is</h2>
-    <p>BureauFlow is a payroll bureau management platform — a CRM built for UK payroll professionals. It brings a bureau’s clients, HMRC deadlines, checklists, and pension obligations into one dashboard, sitting alongside whatever payroll engine the bureau already uses.</p>
-    <p>BureauFlow does not calculate payroll, file tax returns, or submit information to HMRC. It manages the practice around those activities.</p>
-
-    <h2>2. Core Capabilities</h2>
-    <ul>
-      <li><strong>Client management</strong> — every client, PAYE reference, and pension status in one place</li>
-      <li><strong>HMRC deadline tracking</strong> — RTI, FPS, and EPS deadlines calculated automatically from pay dates</li>
-      <li><strong>Payroll checklists</strong> — templates for each payroll cycle, including year-end and new starters</li>
-      <li><strong>Pension and auto-enrolment tracking</strong> — AE status, postponement, and re-enrolment</li>
-      <li><strong>Bureau metrics</strong> — revenue, on-time rate, and client health across the practice</li>
-      <li><strong>Penny AI assistant</strong> — an optional feature that answers questions across the bureau’s data in plain English</li>
-      <li><strong>Audit trail</strong> — changes to client records and settings are logged automatically</li>
-    </ul>
-
-    <h2>3. Access and Tiers</h2>
-    <p>The Service is browser-based with nothing to install, accessed at <a href="https://app.bureauflow.co.uk">app.bureauflow.co.uk</a> with self-serve signup. A Free tier is available for individual consultants, and paid tiers serve bureaus and organisations — see <a href="/pricing">Pricing</a> and the <a href="/terms">Terms of Service</a> for details.</p>
-
-    <h2>4. Hosting and Data</h2>
-    <p>The Service is hosted on cloud infrastructure with the primary database located in the EU (Frankfurt). Data is encrypted in transit and at rest, with encrypted daily backups. Details of the providers we use are in Section 5 of the <a href="/privacy">Privacy Policy</a>, and our security measures are described on the <a href="/security">Security</a> page.</p>
-
-    <h2>5. Support</h2>
-    <p>Support is provided by email at <a href="mailto:support@bureauflow.co.uk">support@bureauflow.co.uk</a>. We aim to respond promptly.</p>
-
-    <h2>6. Updates and Maintenance</h2>
-    <p>The Service is updated regularly as improvements and fixes become available.</p>
-
-    <h2>7. Related Documents</h2>
-    <ul>
-      <li><a href="/terms">Terms of Service</a></li>
-      <li><a href="/privacy">Privacy Policy</a></li>
-      <li><a href="/dpa">Data Processing Agreement</a></li>
-      <li><a href="/security">Security</a></li>
-      <li><a href="/anti-bribery">Anti-Bribery Policy</a></li>
-    </ul>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>How BureauFlow works: service overview | BureauFlow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.bureauflow.co.uk/service-overview">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BureauFlow">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How BureauFlow works: service overview | BureauFlow">
+<meta property="og:description" content="Follow a pay run from client information to review and see where BureauFlow fits alongside your existing payroll software.">
+<meta property="og:url" content="https://www.bureauflow.co.uk/service-overview">
+<meta property="og:image" content="https://www.bureauflow.co.uk/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Follow a pay run from client information to review and see where BureauFlow fits alongside your existing payroll software.">
+<link rel="icon" href="/assets/img/mark.png">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body class="in">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo.webp" width="800" height="174" alt="BureauFlow home"></a>
+  <nav aria-label="Main"><a href="/#platform">Platform</a><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/security">Security</a><a href="/about">About us</a></nav>
+  <div class="acts"><a class="login" href="https://app.bureauflow.co.uk/login">Log in</a><a class="btn" href="/contact?type=early-access">Request early access</a></div>
+</div></header>
+<main id="main">
+<section class="intro pic"><div class="wrap"><h1>How BureauFlow fits into a pay run</h1><p class=lead>BureauFlow is browser-based practice management software for UK payroll bureaux. It brings client records, pay dates, checklists, reviews and pension tasks into one place alongside the payroll software you already use.</p></div></section><section class="wash"><div class="wrap"><div class="two txt"><h2>A typical monthly payroll</h2><div><ol class="list num"><li><h3>Plan the work</h3><p>Find the client’s payroll, check the pay date and see who’s responsible for this run.</p></li><li><h3>Gather information</h3><p>Update the status as you chase or receive hours, changes and approval from the client. A colleague covering the work can see where you left it.</p></li><li><h3>Process and review</h3><p>Calculate pay in your payroll software. Use the BureauFlow checklist to record progress and send the work for review where your bureau requires it.</p></li><li><h3>Check the outcome</h3><p>Confirm the relevant filings, payments and pension submissions with the systems that handle them. Then update the corresponding tasks in BureauFlow.</p></li><li><h3>Follow up</h3><p>Review outstanding work and look back at recorded changes when a client has a question.</p></li></ol></div></div><div class="two txt"><h2>Who is responsible for what?</h2><div><p>BureauFlow organises the work. Your team remains responsible for payroll calculations, correct dates, statutory returns, payments, pension contributions and evidence of acceptance. Marking an item complete in BureauFlow doesn’t submit anything to HMRC, The Pensions Regulator or a provider.</p>
+<p>Check reminders against your own records, especially where client instructions, holidays or provider deadlines affect the date.</p></div></div><div class="two txt"><h2>Joining and getting help</h2><div><p>New bureaux join by invitation. We’ll confirm the features available to your team, walk you through setup and follow up after your first week. Existing users can sign in at <a href="https://app.bureauflow.co.uk/login">app.bureauflow.co.uk</a>.</p>
+<p>For support, email <a href="mailto:support@bureauflow.co.uk">support@bureauflow.co.uk</a> with a brief description of the issue. Please leave out sensitive payroll information.</p>
+<div class="row"><a class="btn big" href="/contact?type=demo">Request a demo</a></div></div></div><div class="two txt"><h2>Related pages</h2><p class="rel"><a href="/pricing">Pricing</a><a href="/security">Security</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/dpa">Data Processing Agreement</a></p></div></div></section>
+<section class="end"><div class="wrap"><h2>Bring your whole bureau into one place.</h2><div class="row"><a class="btn big white" href="/contact?type=early-access">Request early access</a></div><p class="small">Joining is by invitation for now.</p></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fc">
+    <div><h2>Product</h2><a href="/#demo">See how it works</a><a href="/contact?type=demo">Request a demo</a><a href="/pricing">Pricing</a><a href="/roadmap">Roadmap</a></div>
+    <div><h2>Help</h2><a href="/contact">Contact us</a><a href="/service-overview">Service overview</a><a href="mailto:support@bureauflow.co.uk">Support</a></div>
+    <div><h2>Company</h2><a href="/about">About us</a><a href="/security">Security</a><a href="https://app.bureauflow.co.uk/login">Log in</a></div>
+    <div><h2>Legal</h2><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/dpa">Data Processing Agreement</a><a href="/anti-bribery">Anti-Bribery Policy</a><a href="/cookies">Cookies</a></div>
+  </div>
+  <p>BureauFlow. Practice management software for payroll bureaux.</p>
+  <p>© BureauFlow Limited. Registered in England and Wales under company number 17378706. Registered office at 66 Paul Street, London EC2A 4NA, United Kingdom.</p>
+</div></footer>
+</body>
+</html>
