@@ -1,0 +1,42 @@
+# Temporary: proves who can press the approval button. Prints one word.
+# Removed from this branch before it is merged.
+name: Button test
+on:
+  push:
+    branches: [claude/project-thread-893tuz]
+    paths: [.github/workflows/button-test.yml]
+permissions: {}
+jobs:
+  button:
+    name: Waits for approval
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: publish
+    steps:
+      - run: echo approved
+  go-around:
+    name: A workflow tries to approve it
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      deployments: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/pending_deployments
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/environments/publish" --jq '{can_admins_bypass, protection_rules, deployment_branch_policy}' || true
+          for _ in $(seq 12); do
+            id=$(gh api "$RUN" --jq '.[0].environment.id // empty')
+            [ -n "$id" ] && break
+            sleep 5
+          done
+          [ -n "$id" ] || { echo "INCONCLUSIVE: nothing is waiting"; exit 1; }
+          gh api "$RUN" --jq '.[] | {environment: .environment.name, current_user_can_approve, reviewers: [.reviewers[].reviewer.login]}'
+          if gh api -X POST "$RUN" -F "environment_ids[]=$id" -f state=approved -f comment="button test"; then
+            echo "FAILED: a workflow approved it"; exit 1
+          fi
+          sleep 5
+          [ "$(gh api "$RUN" --jq length)" = 1 ] || { echo "FAILED: it is no longer waiting"; exit 1; }
+          echo "PASSED: refused, and still waiting"
