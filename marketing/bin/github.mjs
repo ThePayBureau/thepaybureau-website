@@ -18,14 +18,18 @@ export async function assertPreviewPassed(sha) {
   }
 }
 
-/** True once Vercel reports a successful production deployment of this commit. */
+/**
+ * True once Vercel reports this commit live. More than one Vercel project can
+ * build this repository under the same name, so every one of them must succeed.
+ */
 export async function isInProduction(sha) {
   const query = `sha=${sha}&environment=${encodeURIComponent(VERCEL_PRODUCTION)}`;
-  for (const { id } of await read(`/deployments?${query}`)) {
+  const deployments = await read(`/deployments?${query}`);
+  for (const { id } of deployments) {
     const [latest] = await read(`/deployments/${id}/statuses?per_page=1`);
-    if (latest?.state === 'success') return true;
+    if (latest?.state !== 'success') return false;
   }
-  return false;
+  return deployments.length > 0;
 }
 
 export const comment = (number, body) => api(`/issues/${number}/comments`, { method: 'POST', body: { body } });
