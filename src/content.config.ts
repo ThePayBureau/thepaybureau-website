@@ -19,4 +19,16 @@ const updates = defineCollection({
   }),
 });
 
-export const collections = { updates };
+// Blog posts: practical articles for payroll bureaux. Rules in the README ("Blog posts").
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string().min(10).max(70),
+    summary: z.string().min(40).max(160),
+    published: z.coerce.date(),
+    /** Position among posts published on the same day. */
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { updates, blog };

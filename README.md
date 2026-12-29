@@ -15,8 +15,9 @@ Built with [Astro](https://astro.build) as a static site, deployed on Vercel.
 
 ## Structure
 
-- `src/pages/`: 12 standalone pages plus the 404, and the "What's new" list and post pages in `src/pages/updates/`. There is no shared layout, so header, footer and meta tag changes must be made on every page.
+- `src/pages/`: 12 standalone pages plus the 404, the "What's new" list and post pages in `src/pages/updates/`, and the blog in `src/pages/blog/`. There is no shared layout, so header, footer and meta tag changes must be made on every page.
 - `src/content/updates/`: "What's new" posts, one Markdown file per release.
+- `src/content/blog/`: blog posts, one Markdown file each.
 - `public/assets/`: styles, scripts, fonts and images, served as they are. Keep the `is:inline` attributes on script tags so Astro does not bundle them.
 - `public/bureauflow-*` and `favicon.ico`: brand files kept at their existing addresses.
 - `reference/`: content archive of previous versions of the site (not built or shipped).
@@ -48,3 +49,15 @@ The list is at the top of `src/pages/roadmap.astro`. Update it by hand when a ma
 - Use In development only once work has started, and Released only once it is live for customers, under the quarter it went live.
 - Leave out unapproved ideas, internal target dates, internal security work and confidential information.
 - Nothing is published without the owner's approval.
+
+## Blog posts
+
+Add one Markdown file to `src/content/blog/` for each post. It appears at `/blog/<file name>` on its `published` day.
+
+- Write for people who run or work in a UK payroll bureau. The post should be useful to someone who never buys BureauFlow. New features belong in What's new.
+- Pick a question people search for, use it as the title or a heading, and answer it in the first paragraph.
+- Check every payroll, tax or pensions fact against GOV.UK or The Pensions Regulator, link the source and say when it was checked.
+- Set `published` to the day it goes live. A later date keeps the post off the website until then. `BLOG_SHOW_ALL=1 npm run dev` shows waiting posts on your own computer. This repository is public, so anyone can read a waiting post here.
+- Waiting posts are published by `.github/workflows/publish-blog.yml` on Tuesday and Thursday mornings. It needs the repository secret `VERCEL_BLOG_DEPLOY_HOOK`, a Vercel deploy hook for `main`. To stop a post, change its date before its day.
+- The build fails if the title is over 70 characters or the summary is over 160.
+- The rules above on customer information and what is live apply here too.
